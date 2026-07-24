@@ -556,6 +556,23 @@ def install_esptool(env, platform, python_exe, uv_executable, uv_cache_dir=None)
 
     # Check if esptool is already installed from the correct path
     try:
+        subprocess.run(
+            # Debug path outputs
+            [
+                python_exe,
+                "-c",
+                (
+                    "import esptool, os, sys; "
+                    "expected_path = os.path.normcase(os.path.realpath(sys.argv[1])); "
+                    "actual_path = os.path.normcase(os.path.realpath(os.path.dirname(esptool.__file__))); "
+                    "print('DEBUG vidplace7 scons-install'); "
+                    "print(f'Expected: {expected_path}, Actual: {actual_path}')"
+                ),
+                esptool_repo_path,
+            ],
+            timeout=5
+        )
+
         result = subprocess.run(
             [
                 python_exe,
@@ -582,7 +599,8 @@ def install_esptool(env, platform, python_exe, uv_executable, uv_cache_dir=None)
 
     try:
         subprocess.check_call([
-            uv_executable, "pip", "install", "--quiet", "--force-reinstall",
+            uv_executable, "pip", "install", "--quiet",
+            "--reinstall-package", "esptool",
             f"--python={python_exe}",
             "-e", esptool_repo_path
         ], timeout=60, env=uv_env)
@@ -782,6 +800,23 @@ def _install_esptool_from_tl_install(platform, python_exe, uv_executable, uv_cac
 
     # Check if esptool is already installed from the correct path
     try:
+        subprocess.run(
+            # Debug path outputs
+            [
+                python_exe,
+                "-c",
+                (
+                    "import esptool, os, sys; "
+                    "expected_path = os.path.normcase(os.path.realpath(sys.argv[1])); "
+                    "actual_path = os.path.normcase(os.path.realpath(os.path.dirname(esptool.__file__))); "
+                    "print('DEBUG vidplace7 tl-install'); "
+                    "print(f'Expected: {expected_path}, Actual: {actual_path}')"
+                ),
+                esptool_repo_path,
+            ],
+            timeout=5
+        )
+
         result = subprocess.run(
             [
                 python_exe,
@@ -808,7 +843,8 @@ def _install_esptool_from_tl_install(platform, python_exe, uv_executable, uv_cac
 
     try:
         subprocess.check_call([
-            uv_executable, "pip", "install", "--quiet", "--force-reinstall",
+            uv_executable, "pip", "install", "--quiet",
+            "--reinstall-package", "esptool",
             f"--python={python_exe}",
             "-e", esptool_repo_path
         ], timeout=60, env=uv_env)
